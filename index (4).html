@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjali Rao — Brand & Marketing Designer</title>
+<meta name="description" content="Portfolio of Anjali Rao, a brand and marketing designer crafting bold identities and campaigns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #F2ECDF;
+    --ink: #1B1B1B;
+    --coral: #FF5A3C;
+    --indigo: #2B2E83;
+    --mustard: #FFB600;
+    --line: rgba(27,27,27,0.15);
+    --card: #ffffff;
+  }
+  [data-theme="dark"]{
+    --paper: #141317;
+    --ink: #F2ECDF;
+    --coral: #FF7A5C;
+    --indigo: #7B7FE0;
+    --mustard: #FFC93C;
+    --line: rgba(242,236,223,0.15);
+    --card: #1D1B21;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    transition: background 0.4s ease, color 0.4s ease;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; }
+  ::selection{ background:var(--coral); color:var(--paper); }
+
+  h1,h2,h3,.display{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    line-height:0.95;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem; letter-spacing:2px; text-transform:uppercase;
+    color:var(--coral); display:flex; align-items:center; gap:10px; margin-bottom:16px;
+  }
+  .eyebrow::before{ content:'●'; font-size:0.5rem; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* loader */
+  #loader{
+    position:fixed; inset:0; background:var(--ink); color:var(--paper); z-index:200;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Anton'; font-size:1.4rem; letter-spacing:2px;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  #loader.done{ opacity:0; visibility:hidden; }
+
+  /* nav */
+  header{
+    position:sticky; top:0; z-index:60;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.bar{
+    max-width:1180px; margin:0 auto; padding:18px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{ font-size:1.15rem; }
+  .brand span{ color:var(--coral); }
+  .nav-links{ display:flex; gap:28px; align-items:center; font-size:0.85rem; }
+  .nav-links a{ position:relative; padding:4px 0; }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--coral);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+  .theme-toggle{
+    border:1px solid var(--ink); background:none; color:var(--ink);
+    font-family:'IBM Plex Mono'; font-size:0.7rem; letter-spacing:1px;
+    padding:8px 14px; border-radius:20px; cursor:pointer; text-transform:uppercase;
+    transition:all 0.2s ease;
+  }
+  .theme-toggle:hover{ background:var(--ink); color:var(--paper); }
+
+  /* hero */
+  .hero{
+    padding:100px 24px 90px; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.2fr 0.8fr; gap:40px; align-items:end;
+    position:relative;
+  }
+  .hero h1{ font-size:clamp(3rem,9vw,7rem); }
+  .hero h1 .riso{
+    display:inline-block; position:relative; color:var(--coral);
+  }
+  .hero h1 .riso::before, .hero h1 .riso::after{
+    content:attr(data-text); position:absolute; left:0; top:0; width:100%;
+    mix-blend-mode: multiply;
+  }
+  .hero h1 .riso::before{ color:var(--indigo); transform:translate(3px,2px); }
+  .hero h1 .riso::after{ color:var(--mustard); transform:translate(-3px,-2px); z-index:-1; }
+
+  .hero-sub{
+    font-size:1.05rem; max-width:34ch; margin-top:20px; color:color-mix(in srgb, var(--ink) 75%, transparent);
+  }
+  .hero-tools{ text-align:right; }
+  .hero-tools .role{ font-size:1rem; margin-bottom:10px; }
+  .hero-tools .mono-tag{
+    font-size:0.75rem; display:inline-block; border:1px solid var(--line);
+    padding:6px 12px; border-radius:20px; margin:4px 0 0 6px;
+  }
+  .cta-row{ margin-top:32px; display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:14px 24px;
+    font-family:'IBM Plex Mono'; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px;
+    border-radius:2px; cursor:pointer; transition:all 0.2s ease; border:2px solid var(--ink);
+  }
+  .btn.solid{ background:var(--ink); color:var(--paper); }
+  .btn.solid:hover{ background:var(--coral); border-color:var(--coral); color:var(--ink); }
+  .btn.outline:hover{ background:var(--ink); color:var(--paper); }
+
+  /* marquee */
+  .marquee-wrap{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; padding:16px 0; }
+  .marquee{ display:flex; gap:40px; white-space:nowrap; animation: scroll 26s linear infinite; width:max-content; }
+  .marquee span{ font-family:'IBM Plex Mono'; font-size:0.85rem; letter-spacing:1px; text-transform:uppercase; opacity:0.6; }
+  @keyframes scroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+
+  section{ padding:90px 24px; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(2rem,5vw,3.2rem); }
+
+  /* about */
+  .about-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; align-items:start; }
+  .about-card{
+    background:var(--card); border:1px solid var(--line); border-radius:6px; padding:26px;
+    box-shadow:6px 6px 0 var(--indigo);
+  }
+  .about-card .stat{ font-family:'Anton'; font-size:2.4rem; color:var(--coral); }
+  .about-card .stat-label{ font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; opacity:0.7; }
+  .about-text p{ font-size:1.02rem; line-height:1.75; margin-bottom:16px; max-width:56ch; }
+
+  /* work grid — riso misregistration */
+  .work-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .work-card{
+    position:relative; background:var(--card); border:1px solid var(--line); border-radius:4px;
+    overflow:hidden; cursor:pointer;
+  }
+  .work-thumb{
+    height:200px; position:relative;
+    background: linear-gradient(135deg, var(--indigo), var(--coral));
+  }
+  .work-thumb::before, .work-thumb::after{
+    content:''; position:absolute; inset:0; mix-blend-mode:multiply; opacity:0; transition:opacity 0.25s ease, transform 0.25s ease;
+  }
+  .work-thumb::before{ background:var(--mustard); }
+  .work-thumb::after{ background:var(--indigo); }
+  .work-card:hover .work-thumb::before{ opacity:0.5; transform:translate(4px,-3px); }
+  .work-card:hover .work-thumb::after{ opacity:0.4; transform:translate(-4px,3px); }
+  .work-tag{
+    position:absolute; top:10px; left:10px; background:var(--paper); color:var(--ink);
+    font-family:'IBM Plex Mono'; font-size:0.68rem; padding:3px 8px; border-radius:10px; z-index:2;
+  }
+  .work-info{ padding:18px; }
+  .work-info h3{ font-size:1.1rem; font-family:'IBM Plex Sans'; font-weight:700; text-transform:none; }
+  .work-info p{ font-size:0.85rem; margin-top:6px; opacity:0.7; }
+
+  /* process */
+  .process-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .process-card{ border-top:3px solid var(--coral); padding-top:18px; }
+  .process-card .step{ font-family:'Anton'; font-size:2.4rem; color:var(--line); }
+  .process-card h3{ font-family:'IBM Plex Sans'; font-weight:700; font-size:1.15rem; text-transform:none; margin:10px 0 8px; }
+  .process-card p{ font-size:0.92rem; opacity:0.75; line-height:1.6; }
+
+  /* testimonials */
+  .test-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+  .test-card{ background:var(--card); border:1px solid var(--line); padding:26px; border-radius:6px; }
+  .test-card p.quote{ font-size:1rem; line-height:1.7; margin-bottom:16px; }
+  .test-card .who{ font-family:'IBM Plex Mono'; font-size:0.78rem; opacity:0.7; }
+
+  /* faq */
+  .faq{ max-width:760px; }
+  details{
+    border-bottom:1px solid var(--line); padding:18px 0; cursor:pointer;
+  }
+  summary{ list-style:none; display:flex; justify-content:space-between; align-items:center; font-weight:600; }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:'+'; font-family:'Anton'; font-size:1.3rem; color:var(--coral); }
+  details[open] summary::after{ content:'–'; }
+  details p{ margin-top:12px; font-size:0.92rem; line-height:1.65; opacity:0.8; max-width:60ch; }
+
+  /* contact */
+  .contact-wrap{
+    background:var(--ink); color:var(--paper); border-radius:10px; padding:60px 40px;
+    display:grid; grid-template-columns:1fr 1fr; gap:40px;
+  }
+  .contact-wrap h2{ color:var(--paper); }
+  .contact-wrap .eyebrow{ color:var(--mustard); }
+  form{ display:flex; flex-direction:column; gap:14px; }
+  input, textarea{
+    background:transparent; border:1px solid rgba(242,236,223,0.3); color:var(--paper);
+    padding:14px; font-family:'IBM Plex Sans'; border-radius:4px; font-size:0.92rem;
+  }
+  input::placeholder, textarea::placeholder{ color:rgba(242,236,223,0.5); }
+  textarea{ min-height:100px; resize:vertical; }
+  form .btn{ border-color:var(--paper); color:var(--paper); align-self:flex-start; }
+  form .btn:hover{ background:var(--coral); border-color:var(--coral); color:var(--ink); }
+  .social-links{ display:flex; gap:16px; margin-top:20px; font-family:'IBM Plex Mono'; font-size:0.85rem; }
+  .social-links a{ border-bottom:1px solid transparent; }
+  .social-links a:hover{ border-color:var(--mustard); }
+
+  footer{
+    padding:36px 24px; text-align:center; border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono'; font-size:0.8rem; opacity:0.7;
+  }
+
+  #toTop{
+    position:fixed; bottom:26px; right:26px; width:46px; height:46px; border-radius:50%;
+    background:var(--ink); color:var(--paper); border:none; cursor:pointer; font-size:1.1rem;
+    display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden;
+    transition:opacity 0.3s ease, transform 0.2s ease; z-index:70;
+  }
+  #toTop.show{ opacity:1; visibility:visible; }
+  #toTop:hover{ transform:translateY(-3px); background:var(--coral); }
+
+  @media (max-width:900px){
+    .hero{ grid-template-columns:1fr; }
+    .hero-tools{ text-align:left; }
+    .about-grid, .work-grid, .process-grid, .test-grid{ grid-template-columns:1fr; }
+    .contact-wrap{ grid-template-columns:1fr; padding:36px 22px; }
+    .nav-links{ display:none; }
+  }
+
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
+  :focus-visible{ outline:2px solid var(--coral); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div id="loader"><span class="mono">LOADING—2026</span></div>
+
+<header>
+  <nav class="bar">
+    <a href="#" class="brand display">RAHUL<span>.</span></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle">Dark</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Brand & Marketing Designer</div>
+      <h1><span class="riso" data-text="ANIME_DIWANA_07">ANIME_DIWANA_07</span></h1>
+      <p class="hero-sub">मैं Rahul हूँ — brands और campaigns को ऐसी visual identity देती हूँ जो शोर में भी अलग दिखे। रिज़ो-प्रिंट जैसा texture, systems-first सोच।</p>
+      <div class="cta-row">
+        <a href="#work" class="btn solid">See Selected Work</a>
+        <a href="#contact" class="btn outline">Start a Project</a>
+      </div>
+    </div>
+    <div class="hero-tools">
+      <div class="role mono">Based in India · Open for freelance</div>
+      <div>
+        <span class="mono-tag">Brand Identity</span>
+        <span class="mono-tag">Campaign Design</span>
+        <span class="mono-tag">Art Direction</span>
+        <span class="mono-tag">Figma</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee">
+      <span>BRAND SYSTEMS</span><span>CAMPAIGN DESIGN</span><span>ART DIRECTION</span><span>PACKAGING</span><span>SOCIAL CREATIVE</span><span>TYPE SYSTEMS</span>
+      <span>BRAND SYSTEMS</span><span>CAMPAIGN DESIGN</span><span>ART DIRECTION</span><span>PACKAGING</span><span>SOCIAL CREATIVE</span><span>TYPE SYSTEMS</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>Systems over trends.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="stat">40+</div>
+        <div class="stat-label">Brands launched</div>
+        <br>
+        <div class="stat">6 yrs</div>
+        <div class="stat-label">In brand & campaign design</div>
+      </div>
+      <div class="about-text">
+        <p>मैं पिछले 6 सालों से brands के लिए visual identity और marketing campaigns design कर रही हूँ — startups से लेकर established businesses तक।</p>
+        <p>मेरा approach simple है: पहले brand की असली आवाज़ समझो, फिर वो system बनाओ जो हर touchpoint पर काम करे — चाहे वो logo हो, packaging हो, या Instagram post।</p>
+        <p>हर project में मैं एक जानबूझकर design risk लेती हूँ, ताकि brand भीड़ में खो न जाए।</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <div class="eyebrow">Selected Work</div>
+      <h2>Six projects, six risks.</h2>
+    </div>
+    <div class="work-grid">
+      <article class="work-card">
+        <div class="work-thumb"><span class="work-tag">Branding</span></div>
+        <div class="work-info"><h3>Kavu Coffee — Identity System</h3><p>Logo, packaging & retail signage for a specialty coffee roastery.</p></div>
+      </article>
+      <article class="work-card">
+        <div class="work-thumb"><span class="work-tag">Campaign</span></div>
+        <div class="work-info"><h3>Monsoon Drop — Social Campaign</h3><p>A season-long creative campaign for a D2C footwear brand.</p></div>
+      </article>
+      <article class="work-card">
+        <div class="work-thumb"><span class="work-tag">Packaging</span></div>
+        <div class="work-info"><h3>Baar Baar Snacks — Packaging</h3><p>Shelf-ready packaging system across 8 SKUs.</p></div>
+      </article>
+      <article class="work-card">
+        <div class="work-thumb"><span class="work-tag">Art Direction</span></div>
+        <div class="work-info"><h3>Loop Studio — Launch Film</h3><p>Art direction for a product launch film and stills.</p></div>
+      </article>
+      <article class="work-card">
+        <div class="work-thumb"><span class="work-tag">Branding</span></div>
+        <div class="work-info"><h3>Nimbu — Fintech Identity</h3><p>Full rebrand for a personal finance app.</p></div>
+      </article>
+      <article class="work-card">
+        <div class="work-thumb"><span class="work-tag">Editorial</span></div>
+        <div class="work-info"><h3>Field Notes — Zine Design</h3><p>Layout & type system for an independent design zine.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="section-head">
+      <div class="eyebrow">How I Work</div>
+      <h2>Three passes, no shortcuts.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="step">01</div>
+        <h3>Discover</h3>
+        <p>Brand की audience, competitors और असली personality को समझना — brief लिखने से पहले।</p>
+      </div>
+      <div class="process-card">
+        <div class="step">02</div>
+        <h3>Design</h3>
+        <p>Multiple directions explore करना, फिर एक strong concept को पूरी तरह develop करना।</p>
+      </div>
+      <div class="process-card">
+        <div class="step">03</div>
+        <h3>Deliver</h3>
+        <p>Production-ready files, brand guidelines और हर touchpoint के लिए templates।</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="section-head">
+      <div class="eyebrow">Testimonials</div>
+      <h2>What clients say.</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <p class="quote">Anjali ने हमारे brand को वो पहचान दी जो सालों तक टिकेगी। हर detail सोच-समझ कर बनाया गया था।</p>
+        <div class="who">— Founder, Kavu Coffee</div>
+      </div>
+      <div class="test-card">
+        <p class="quote">Campaign launch के बाद engagement double हो गया। Anjali का creative direction sharp और strategic दोनों था।</p>
+        <div class="who">— Marketing Lead, Monsoon Drop</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Before you reach out.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Project आमतौर पर कितने समय में पूरा होता है?</summary>
+        <p>Scope के हिसाब से — एक logo/identity project 3-4 weeks लेता है, पूरा campaign 6-8 weeks तक।</p>
+      </details>
+      <details>
+        <summary>क्या आप remote clients के साथ काम करती हैं?</summary>
+        <p>हाँ, मेरे ज़्यादातर clients remote हैं। हम calls और shared boards से sync रहते हैं।</p>
+      </details>
+      <details>
+        <summary>क्या आप छोटे startups के साथ भी काम करती हैं?</summary>
+        <p>बिल्कुल — मेरे पास scaled-down packages हैं जो early-stage startups के लिए बनाए गए हैं।</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-wrap">
+      <div>
+        <div class="eyebrow">Get in touch</div>
+        <h2>Let's design<br>something bold.</h2>
+        <div class="social-links">
+          <a href="#">Instagram</a>
+          <a href="#">Behance</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+      <form onsubmit="return false;">
+        <input type="text" placeholder="Your name" required>
+        <input type="email" placeholder="Your email" required>
+        <textarea placeholder="Tell me about your project"></textarea>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Anjali Rao — Brand & Marketing Designer. All rights reserved.
+</footer>
+
+<button id="toTop" aria-label="Scroll to top">↑</button>
+
+<script>
+  window.addEventListener('load', () => {
+    document.getElementById('loader').classList.add('done');
+  });
+
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    toggle.textContent = isDark ? 'Dark' : 'Light';
+  });
+
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    toTop.classList.toggle('show', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+</script>
+
+</body>
+</html>
